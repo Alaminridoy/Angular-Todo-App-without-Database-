@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="todo-list">
+    <h1>Todo List</h1>
+    <div>
+      <input [(ngModel)]="todo.Title" type="text" placeholder="Add a new task..." />
+<!--      [disabled]="!todo.Title" to disable button when input is empty-->
+      <button [disabled]="!todo.Title" (click)="addTodo()" type="button">{{todo.Id?'Update':'Add'}}</button>
+    </div>
+    <ul>
+      <li  *ngFor="let item of todoList">
+        <label for="task3">{{ item.Title }}</label>
+        <i (click)="editTodo(item)" class=" fa fa-pencil"></i>
+        <i (click)="deletetodo(item)" class="fa fa-times"></i>
+      </li>
+    </ul>
+  </div>
+</div>
